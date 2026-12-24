@@ -1,7 +1,7 @@
 {
     "latex-workshop.latex.recipes": [
         {
-            "name": "xelatex → biber → xelatex → xelatex",
+            "name": "xelatex -> biber -> xelatex -> xelatex",
             "tools": [
                 "xelatex",
                 "biber",
@@ -26,7 +26,9 @@
             "name": "biber",
             "command": "biber",
             "args": [
-                "out/main"
+                "--input-directory=out",
+                "--output-directory=out",
+                "%DOCFILE%"
             ]
         }
     ],

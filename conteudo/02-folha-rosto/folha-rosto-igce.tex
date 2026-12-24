@@ -19,7 +19,7 @@
         \includegraphics[width=2.5cm, keepaspectratio]{logos/logo-igce.pdf}%
     };
     
-    % --- 3. CABEÇALHO INSTITUCIONAL (PADRONIZADO COM A CAPA) ---
+    % --- 3. CABEÇALHO INSTITUCIONAL ---
     \begin{scope}[shift={(current page.north)}, yshift=-1.5cm]
         \node[align=center, text=black, font=\fontfamily{lmss}\selectfont\bfseries, anchor=center] at (0, -1.25cm) {%
             \parbox{12cm}{%
@@ -67,34 +67,31 @@
         }%
     };
     
-    % ===== TÍTULO =====
+    % ===== TÍTULO E SUBTÍTULO =====
     \node[anchor=south, yshift=506pt, align=center] at (current page.south) {%
         \parbox{0.9\paperwidth}{%
             \centering
             \color{black}%
             {\fontspec{Times New Roman}\fontsize{14pt}{16pt}\bfseries\selectfont%
-                \MakeUppercase{\titulo}}%
-        }%
-    };
-    
-    % ===== SUBTÍTULO =====
-    \node[anchor=south, yshift=472pt, align=center] at (current page.south) {%
-        \parbox{0.7\paperwidth}{%
-            \centering
-            \color{black}%
-            {\fontspec{Times New Roman}\fontsize{14pt}{16pt}\bfseries\selectfont%
-                \MakeUppercase{\subtitulo}}%
+                \MakeUppercase{\titulo}%
+                \ifx\subtitulo\empty\else
+                    \\[2pt]
+                    {\fontspec{Times New Roman}\fontsize{14pt}{16pt}\bfseries\selectfont%
+                        \subtitulo%
+                    }%
+                \fi
+            }%
         }%
     };
     
     % ===== TEXTO DE APRESENTAÇÃO (Natureza do Trabalho) =====
-    \node[anchor=north, yshift=392pt, xshift=150pt, align=center] at (current page.south) {%
+    \node[anchor=north, yshift=350pt, xshift=120pt, align=center] at (current page.south) {%
         \parbox{0.85\paperwidth}{%
             \centering
             \color{black}%
             \setlength{\parskip}{0pt}%
             \setlength{\baselineskip}{11pt}% 
-            \parbox{75mm}{% 
+            \parbox{80mm}{% 
                 \justifying
                 \hyphenpenalty=10000
                 \exhyphenpenalty=10000
